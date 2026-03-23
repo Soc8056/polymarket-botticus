@@ -1,0 +1,86 @@
+[project]
+name = "polymarket-btc-bot"
+version = "0.1.0"
+description = "AI-powered Polymarket trading bot for Bitcoin Up/Down prediction markets"
+requires-python = ">=3.11"
+dependencies = [
+    # --- Polymarket ---
+    "py-clob-client>=0.0.1",          # Official Polymarket CLOB SDK
+    
+    # --- HTTP & WebSocket ---
+    "httpx>=0.27.0",                   # Async HTTP client
+    "websockets>=12.0",               # Real-time data streams
+    "aiohttp>=3.9.0",                 # Async HTTP (backup / compatibility)
+    
+    # --- AI / LLM ---
+    "anthropic>=0.40.0",              # Claude API SDK
+    
+    # --- Data & Analysis ---
+    "pandas>=2.2.0",                  # Data manipulation
+    "numpy>=1.26.0",                  # Numerical computation
+    "scikit-learn>=1.4.0",            # ML models (logistic regression, etc.)
+    "ta>=0.11.0",                     # Technical analysis indicators
+    "fredapi>=0.5.0",                 # FRED economic data
+    
+    # --- Database ---
+    "sqlalchemy>=2.0.0",              # ORM
+    "alembic>=1.13.0",               # Database migrations
+    
+    # --- Configuration ---
+    "python-dotenv>=1.0.0",           # .env file loading
+    "pyyaml>=6.0",                    # YAML config files
+    "pydantic>=2.5.0",               # Data validation & settings
+    "pydantic-settings>=2.1.0",      # Settings management
+    
+    # --- Scheduling & Runtime ---
+    "schedule>=1.2.0",                # Job scheduling
+    "asyncio-throttle>=1.0.0",       # Rate limiting
+    
+    # --- Monitoring & Logging ---
+    "rich>=13.7.0",                   # Terminal UI & pretty logging
+    "structlog>=24.1.0",             # Structured logging
+    
+    # --- Crypto ---
+    "eth-account>=0.11.0",           # Wallet operations
+    "web3>=6.15.0",                  # Ethereum/Polygon interaction
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.2.0",                   # Linting & formatting
+    "mypy>=1.8.0",                   # Type checking
+    "ipython>=8.20.0",              # Interactive debugging
+]
+
+alerts = [
+    "python-telegram-bot>=21.0",    # Telegram notifications
+]
+
+dashboard = [
+    "fastapi>=0.109.0",             # Dashboard API
+    "uvicorn>=0.27.0",              # ASGI server
+    "jinja2>=3.1.0",                # HTML templates
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true

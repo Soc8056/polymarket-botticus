@@ -1,0 +1,68 @@
+# =============================================================================
+# RISK MANAGEMENT RULES
+# =============================================================================
+# These are the guardrails. The bot CANNOT override these.
+# Both partners must agree before changing any value here.
+# Changes to this file should always go through a PR with both approvals.
+# =============================================================================
+
+# --- Position Limits ---
+max_position_size_usd: 5.00        # Max USDC per single trade
+max_total_exposure_usd: 50.00      # Max USDC across all open positions
+max_positions_open: 5              # Max number of simultaneous open positions
+
+# --- Loss Limits ---
+max_daily_loss_usd: 20.00          # Stop trading for the day if daily P&L hits this
+max_consecutive_losses: 5          # Pause and alert after N consecutive losing trades
+max_weekly_loss_usd: 75.00         # Stop trading for the week if weekly P&L hits this
+
+# --- Volatility Circuit Breakers ---
+btc_1hr_move_pct_limit: 3.0       # Skip all trades if BTC moved >X% in last hour
+btc_15min_move_pct_limit: 1.5     # Skip 5-min/15-min markets if BTC moved >X% in last 15min
+
+# --- News Event Blackout ---
+# Bot will not trade during these windows (hours relative to event)
+event_blackout:
+  fomc_decision:
+    before_hours: 2
+    after_hours: 1
+  cpi_release:
+    before_hours: 1
+    after_hours: 1
+  jobs_report:
+    before_hours: 1
+    after_hours: 1
+
+# --- Signal Thresholds ---
+min_divergence_threshold: 0.08     # Minimum divergence to trigger a trade (8 pct points)
+min_signal_confidence: 0.6         # Minimum confidence score from signal engine (0-1)
+min_order_book_depth_usd: 500      # Skip markets with less than $X on each side
+
+# --- Position Sizing ---
+kelly_fraction: 0.25               # Use 1/4 Kelly criterion (conservative)
+min_trade_size_usd: 1.00           # Minimum trade size
+position_scale_factor: 1.0         # Multiplier on Kelly-suggested size (1.0 = no adjustment)
+
+# --- Market Selection ---
+enabled_market_durations:           # Which BTC Up/Down markets to trade
+  - "15min"
+  - "1hour"
+# Disabled by default (enable after proving profitability on above):
+#  - "5min"
+#  - "4hour"  
+#  - "daily"
+
+# --- Scaling Progression ---
+# Rules for when to increase position sizes
+# Each tier requires N profitable trades at the current tier before advancing
+scaling_tiers:
+  - max_position: 5
+    required_profitable_trades: 0    # Starting tier
+  - max_position: 10
+    required_profitable_trades: 50
+  - max_position: 25
+    required_profitable_trades: 100
+  - max_position: 50
+    required_profitable_trades: 200
+  - max_position: 100
+    required_profitable_trades: 500
